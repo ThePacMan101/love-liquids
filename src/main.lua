@@ -1,27 +1,9 @@
 local love = require "love"
 
-
--- local love_functions
--- love_functions = function(m,ident)
---     ident = ident or 0
---     m = m or love
---     local function doident()
---         io.write(string.rep(" ",ident))
---     end
---     for k,v in pairs(m) do
---         doident()
---         if type(v) == "table" then
---             print(k..": ")
---             love_functions(v,ident+2)
---         else
---             print(k,v)
---         end
---     end
--- end
-
 function love.load()
     CAT = love.graphics.newImage("imgs/cat.png")
     WID , HEI = love.graphics.getDimensions()
+    NUM = 0
     love.graphics.setNewFont(40)
     love.graphics.setBackgroundColor(0,0,0)
 end
@@ -29,6 +11,13 @@ end
 function love.draw()
     love.graphics.draw(CAT,100,100)
     love.graphics.print("Nice cat!",400,300)
+    love.graphics.print(tostring(NUM),10,10)
 end
 
-
+function love.update(dt)
+    if     love.keyboard.isDown("up") then
+        NUM = NUM + 100*dt
+    elseif love.keyboard.isDown("down") then
+        NUM = NUM - 100*dt
+    end
+end
