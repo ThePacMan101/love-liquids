@@ -79,7 +79,7 @@ function love.load()
     )
 
     local balls = {}
-    local ball_rad  = 5
+    local ball_rad  = 10
     local ball_diam = ball_rad*2
     local ball_density = 1
     for x=ball_diam , G.window.width-ball_diam , ball_diam+0.1 do
@@ -146,11 +146,15 @@ function love.update(dt)
     G.window.dx , G.window.dy = new_dx , new_dy
     G.window.x , G.window.y   = new_x , new_y
 
-    local fx = (-acc_x * G.ball_mass)/100
-    local fy = (-acc_y * G.ball_mass)/100
-    for _,ball in ipairs(G.objs.balls) do
-        ball.body:applyForce(G.window.acc_x , G.window.acc_y)
-    end
+    -- local fx = (-acc_x * G.ball_mass)/100
+    -- local fy = (-acc_y * G.ball_mass)/100
+
+    G.world:setGravity(-acc_x * G.ball_mass, 9.81*5 - acc_y * G.ball_mass)
+    -- if math.abs(fx) > 0.01 or math.abs(fy) > 0.01 then
+    --     for _,ball in ipairs(G.objs.balls) do
+    --         ball.body:applyForce(G.window.acc_x , G.window.acc_y)
+    --     end
+    -- end
 end
 
 function love.mousepressed(x,y,button,istouch)
